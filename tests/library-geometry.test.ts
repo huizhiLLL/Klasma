@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { point, sectors, sectorPath, returnDirection } from '../src/app/features/library/geometry.ts'
-import { categories } from '../src/app/data/fixtures.ts'
+import { categories } from '../src/app/data/categories.ts'
 test('category sectors cover the full circle exactly once and match their scene direction', () => {
  const ordered = [...sectors].sort((a,b) => a[0] - b[0])
  assert.equal(ordered[0][0],0)

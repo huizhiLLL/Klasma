@@ -14,7 +14,7 @@ Klasma 是 React / TypeScript 单页应用，由 Vite 构建为 `dist`。页面�
 | Library | `src/app/data/library.ts`、`categories.ts` | 分类固定，内容按数组顺序进入分类场景，每项可包含正文、代码、图片、链接及附件 |
 | Projects | `src/app/features/projects/registry.ts` | 注册表决定顺序，专属 React 展示组件按作品延迟加载 |
 
-`src/app/data/catalog.ts` 在前端同步构建目录和分类场景位置。样例数据供测试使用。正式站点的图片和小附件随 `public/content/` 一起构建，大附件可使用外部分发链接。分享 URL 依赖稳定的 slug。确认可以公开的素材后再提交到仓库。
+`src/app/data/catalog.ts` 在前端同步构建目录和分类场景位置。正式站点的图片和小附件随 `public/content/` 一起构建，大附件可使用外部分发链接。分享 URL 依赖稳定的 slug。确认可以公开的素材后再提交到仓库。
 
 ## 前端边界
 

@@ -1,11 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { tools } from '../src/app/data/fixtures.ts'
+import type { Media } from '../src/app/data/model.ts'
 import { mediaColumnWidth, mediaThumbnailSize, usesPortraitMedia } from '../src/app/features/tools/mediaLayout.ts'
 
+function image(width:number,height:number):Media {
+ return { id:`${width}x${height}`,label:'',caption:'',variant:'clean',width,height }
+}
+
+const portrait = [image(390,844),image(430,860),image(390,844)]
+const landscape = [image(1280,800),image(1280,800),image(1280,800)]
+
 test('portrait sequences use the widest fitted image and release remaining width to prose', () => {
- const portrait = tools.find(tool => tool.slug === 'pocket')!.media
- const landscape = tools.find(tool => tool.slug === 'mole')!.media
  const narrow = mediaColumnWidth(portrait,1000,600,66,48)!
  assert.equal(narrow,600 * .5 + 112)
  assert.ok(narrow < mediaColumnWidth(landscape,1000,600,66,48)!)
@@ -14,8 +19,6 @@ test('portrait sequences use the widest fitted image and release remaining width
 })
 
 test('only all-portrait sequences use side controls, with full height and no strip reservation', () => {
- const portrait = tools.find(tool => tool.slug === 'pocket')!.media
- const landscape = tools.find(tool => tool.slug === 'mole')!.media
  assert.equal(usesPortraitMedia(portrait),true)
  assert.equal(usesPortraitMedia([]),false)
  assert.equal(usesPortraitMedia([...portrait,landscape[0]]),false)
@@ -24,21 +27,17 @@ test('only all-portrait sequences use side controls, with full height and no str
 })
 
 test('thumbnail frames follow image proportions while retaining usable pointer targets', () => {
- for (const tool of tools) for (const media of tool.media) {
+ for (const media of [...portrait,...landscape]) {
   const size = mediaThumbnailSize(media)
   assert.ok(Math.abs(size.width / size.height - media.width / media.height) < 1e-10)
   assert.ok(size.buttonWidth >= 44 && size.buttonHeight >= 44)
   assert.ok(size.buttonWidth >= size.width + 8 && size.buttonHeight >= size.height + 8)
  }
- const portrait = mediaThumbnailSize(tools.find(tool => tool.slug === 'pocket')!.media[0])
- const landscape = mediaThumbnailSize(tools[0].media[0])
- assert.ok(portrait.buttonWidth < landscape.buttonWidth)
+ assert.ok(mediaThumbnailSize(portrait[0]).buttonWidth < mediaThumbnailSize(landscape[0]).buttonWidth)
 })
 
 test('media fitting preserves a readable story column and handles absent media', () => {
- const media = tools[0].media
- assert.equal(mediaColumnWidth(media,700,900,66,24),700 - 24 - 280)
- assert.equal(mediaColumnWidth(media,1000,20,66,48),0)
+ assert.equal(mediaColumnWidth(landscape,700,900,66,24),700 - 24 - 280)
+ assert.equal(mediaColumnWidth(landscape,1000,20,66,48),0)
  assert.equal(mediaColumnWidth([],1000,600,0,48),undefined)
- for (const tool of tools) for (const item of tool.media) assert.ok(item.width > 0 && item.height > 0)
 })

@@ -26,7 +26,7 @@
 | `src/app/pages/HomePage.tsx` | 个人身份与三张收藏牌首页 |
 | `src/app/styles/`、`src/app/animations/` | 公开前台 token、布局、示意素材样式与动效降级；`wordWheel.ts` 为连续滚轮，`assetTransition.ts` 为跨原生 dialog 的共享快照 |
 | `src/app/components/CollectionTransition.tsx`、`src/app/animations/collectionTransition.ts`、`collectionPresence.ts`、`src/app/styles/collection-transition.css` | 集合主体交接、选择器底板共享、退场弹窗隔离与换场姿态 |
-| `src/app/data/` | 前台静态软件与工程资产内容、分类、目录与测试样例 |
+| `src/app/data/` | 前台静态软件与工程资产内容、分类与目录 |
 | `public/content/` | 已公开的条目图片与小附件，按集合和 slug 分目录 |
 | `public/samples/` | 明确标记为示例的静态下载附件 |
 | `src/app/features/tools/` | 固定媒体、文案预览、全文阅读层与 Dock |
