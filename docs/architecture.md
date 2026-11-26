@@ -25,4 +25,4 @@ Klasma 是 React / TypeScript 单页应用，由 Vite 构建为 `dist`。页面�
 
 ## 静态迁移
 
-旧后台、API、数据库迁移及部署绑定已从仓库移除。线上公开数据迁入 Mole 条目及四个原始图片。旧 D1 / R2 资源在 Cloudflare 保留供回滚，操作说明见 [项目入口](../README.md#发布)。
+旧后台、API、数据库迁移及部署绑定已从仓库移除。线上公开数据迁入 Mole 条目及四个原始图片。旧 D1 / R2 资源在 Cloudflare 保留供回滚，操作说明见 [发布说明](../AGENTS.md#发布)。
